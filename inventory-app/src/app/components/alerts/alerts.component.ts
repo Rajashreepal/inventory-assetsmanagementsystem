@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { InventoryService } from '../../services/inventory.service';
+import { ThemeService } from '../../services/theme.service';
 import { Alert } from '../../models/inventory.model';
 
 @Component({
@@ -20,6 +21,15 @@ import { Alert } from '../../models/inventory.model';
             <div class="text-muted-sm">{{activeAlerts.length}} active · {{acknowledgedAlerts.length}} acknowledged</div>
           </div>
           <div class="topbar-actions">
+            <!-- Theme Toggle Button -->
+            <button 
+              class="btn btn-sm btn-outline-secondary me-2" 
+              (click)="toggleTheme()"
+              type="button"
+              style="padding: 0.4rem 0.75rem;">
+              <i class="bi" [class.bi-moon-stars-fill]="!isDarkMode" [class.bi-sun-fill]="isDarkMode"></i>
+              {{ isDarkMode ? 'Light' : 'Dark' }} Mode
+            </button>
             <button class="btn btn-sm btn-outline-secondary" (click)="acknowledgeAll()" [disabled]="activeAlerts.length === 0">
               <i class="bi bi-check-all me-1"></i> Acknowledge All
             </button>
@@ -146,18 +156,27 @@ import { Alert } from '../../models/inventory.model';
 })
 export class AlertsComponent implements OnInit {
   allAlerts: Alert[] = [];
+  isDarkMode = false;
 
   get activeAlerts() { return this.allAlerts.filter(a => !a.acknowledged); }
   get acknowledgedAlerts() { return this.allAlerts.filter(a => a.acknowledged); }
   get outOfStock() { return this.activeAlerts.filter(a => a.type === 'out_of_stock'); }
   get lowStock() { return this.activeAlerts.filter(a => a.type === 'low_stock'); }
 
-  constructor(private inventory: InventoryService) {}
+  constructor(
+    private inventory: InventoryService,
+    private theme: ThemeService
+  ) {}
 
   ngOnInit(): void {
     this.inventory.alerts$.subscribe(alerts => {
       this.allAlerts = alerts.sort((a, b) => +a.acknowledged - +b.acknowledged);
     });
+    this.theme.darkMode$.subscribe(isDark => this.isDarkMode = isDark);
+  }
+
+  toggleTheme(): void {
+    this.theme.toggleTheme();
   }
 
   acknowledge(id: string): void {

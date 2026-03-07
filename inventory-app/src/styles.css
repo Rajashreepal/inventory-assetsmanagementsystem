@@ -92,7 +92,7 @@ body {
 
 .auth-form-panel {
   width: 480px;
-  background: white;
+  background: var(--card-bg);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -310,7 +310,7 @@ body {
 }
 
 .topbar {
-  background: white;
+  background: var(--card-bg);
   padding: 1rem 1.75rem;
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -377,7 +377,7 @@ body {
 
 /* ── Tables ───────────────────────────────────────────────── */
 .table-card {
-  background: white;
+  background: var(--card-bg);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
@@ -407,7 +407,7 @@ body {
   letter-spacing: 0.5px;
   font-weight: 700;
   color: var(--text-muted);
-  background: #f8fafc;
+  background: rgba(0, 0, 0, 0.02);
   border-bottom: 2px solid var(--border) !important;
 }
 
@@ -486,7 +486,7 @@ body {
 
 /* ── Forms ────────────────────────────────────────────────── */
 .form-card {
-  background: white;
+  background: var(--card-bg);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
@@ -518,7 +518,7 @@ body {
   cursor: pointer;
   transition: all 0.2s;
   flex: 1;
-  background: white;
+  background: var(--card-bg);
 }
 
 .stock-op-btn.stock-in:hover, .stock-op-btn.stock-in.selected {
@@ -585,3 +585,261 @@ body {
 .text-muted-sm { font-size: 0.8rem; color: var(--text-muted); }
 .empty-state { text-align: center; padding: 3rem; color: var(--text-muted); }
 .empty-state i { font-size: 3rem; opacity: 0.3; display: block; margin-bottom: 1rem; }
+
+
+/* ============================================================
+   DARK MODE STYLES
+   ============================================================ */
+
+body.dark-mode {
+  --primary: #4a9eff;
+  --primary-light: #6bb0ff;
+  --primary-dark: #2d7dd2;
+  --accent: #ffa726;
+  --accent-light: #ffb74d;
+  --success: #66bb6a;
+  --danger: #ef5350;
+  --warning: #ffa726;
+  --info: #42a5f5;
+  --sidebar-bg: #1a1a2e;
+  --sidebar-text: #b8c5d6;
+  --sidebar-hover: #2d2d44;
+  --sidebar-active: #4a9eff;
+  --body-bg: #0f0f1e;
+  --card-bg: #1a1a2e;
+  --text-primary: #e4e4e7;
+  --text-muted: #9ca3af;
+  --border: #2d2d44;
+  --shadow: 0 2px 16px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* Dark mode specific adjustments */
+body.dark-mode .auth-wrapper {
+  background: linear-gradient(135deg, #0a0a14 0%, #1a1a2e 50%, #2d2d44 100%);
+}
+
+body.dark-mode .table {
+  color: var(--text-primary);
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.02);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+  --bs-table-border-color: var(--border);
+}
+
+body.dark-mode .table thead {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body.dark-mode .table tbody tr {
+  background: transparent;
+}
+
+body.dark-mode .table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .table td {
+  border-color: var(--border);
+}
+
+/* Ensure table backgrounds are transparent */
+body.dark-mode .table,
+body.dark-mode .table tbody,
+body.dark-mode .table tbody tr,
+body.dark-mode .table tbody tr td {
+  background-color: transparent !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--primary);
+  color: var(--text-primary);
+}
+
+body.dark-mode .modal-content {
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+body.dark-mode .btn-outline-secondary {
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+body.dark-mode .btn-outline-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+body.dark-mode .alert {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
+}
+
+body.dark-mode .badge {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* Dark mode stock badges */
+body.dark-mode .stock-badge.in-stock {
+  background: rgba(102, 187, 106, 0.2);
+  color: #81c784;
+}
+
+body.dark-mode .stock-badge.low-stock {
+  background: rgba(255, 167, 38, 0.2);
+  color: #ffb74d;
+}
+
+body.dark-mode .stock-badge.out-stock {
+  background: rgba(239, 83, 80, 0.2);
+  color: #ef5350;
+}
+
+/* Dark mode alert banner */
+body.dark-mode .alert-banner {
+  background: rgba(255, 167, 38, 0.15);
+  border-color: rgba(255, 167, 38, 0.3);
+}
+
+/* Dark mode stock operation buttons */
+body.dark-mode .stock-op-btn.stock-in:hover,
+body.dark-mode .stock-op-btn.stock-in.selected {
+  background: rgba(102, 187, 106, 0.15);
+  border-color: #66bb6a;
+}
+
+body.dark-mode .stock-op-btn.stock-out:hover,
+body.dark-mode .stock-op-btn.stock-out.selected {
+  background: rgba(239, 83, 80, 0.15);
+  border-color: #ef5350;
+}
+
+body.dark-mode .stock-op-btn.stock-in i {
+  color: #66bb6a;
+}
+
+body.dark-mode .stock-op-btn.stock-out i {
+  color: #ef5350;
+}
+
+/* Dark mode table header */
+body.dark-mode .table th {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Dark mode role selector */
+body.dark-mode .role-card {
+  background: var(--card-bg);
+  border-color: var(--border);
+}
+
+body.dark-mode .role-card.selected {
+  border-color: var(--primary);
+  background: rgba(74, 158, 255, 0.15);
+}
+
+body.dark-mode .role-card span {
+  color: var(--text-primary);
+}
+
+/* Dark mode empty state */
+body.dark-mode .empty-state {
+  color: var(--text-muted);
+}
+
+/* Dark mode table responsive */
+body.dark-mode .table-responsive {
+  background: transparent;
+}
+
+/* Dark mode input groups */
+body.dark-mode .input-group-text {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Dark mode progress bars */
+body.dark-mode .progress {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark mode divider */
+body.dark-mode .divider {
+  border-color: var(--border);
+}
+
+/* Dark mode close button */
+body.dark-mode .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Dark mode modal backdrop */
+body.dark-mode .modal-backdrop {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: relative;
+  width: 50px;
+  height: 26px;
+  background: var(--border);
+  border-radius: 13px;
+  cursor: pointer;
+  transition: background 0.3s;
+  border: none;
+  padding: 0;
+}
+
+.theme-toggle:hover {
+  background: var(--text-muted);
+}
+
+.theme-toggle-slider {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.theme-toggle.active {
+  background: var(--primary);
+}
+
+.theme-toggle.active .theme-toggle-slider {
+  transform: translateX(24px);
+}
+
+.theme-toggle-icon {
+  font-size: 11px;
+  color: #666;
+}
+
+body.dark-mode .theme-toggle-icon {
+  color: #ffa726;
+}

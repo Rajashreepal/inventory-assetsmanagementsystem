@@ -1,4 +1,5 @@
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\InventoryAPI.exe
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\publish\web.config
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\web.config
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\web.config
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\web.config
@@ -20,6 +21,7 @@ D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\InventoryAP
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\InventoryAPI.staticwebassets.endpoints.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\appsettings.Development.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\appsettings.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\appsettings.Production.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\InventoryAPI.deps.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\InventoryAPI.runtimeconfig.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\InventoryAPI.staticwebassets.endpoints.json
@@ -28,6 +30,11 @@ D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\pub
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\InventoryAPI.deps.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\InventoryAPI.runtimeconfig.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\InventoryAPI.staticwebassets.endpoints.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\publish\appsettings.Development.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\publish\appsettings.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\publish\InventoryAPI.deps.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\publish\InventoryAPI.runtimeconfig.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\publish\publish\publish\publish\publish\InventoryAPI.staticwebassets.endpoints.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\InventoryAPI.dll
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\InventoryAPI.runtimeconfig.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\publish\InventoryAPI.pdb

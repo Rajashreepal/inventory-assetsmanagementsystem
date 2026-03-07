@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { InventoryService } from '../../services/inventory.service';
 import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 import { InventoryItem } from '../../models/inventory.model';
 
 @Component({
@@ -23,6 +24,15 @@ import { InventoryItem } from '../../models/inventory.model';
             <div class="text-muted-sm">{{filteredItems.length}} of {{items.length}} items</div>
           </div>
           <div class="topbar-actions">
+            <!-- Theme Toggle Button -->
+            <button 
+              class="btn btn-sm btn-outline-secondary me-2" 
+              (click)="toggleTheme()"
+              type="button"
+              style="padding: 0.4rem 0.75rem;">
+              <i class="bi" [class.bi-moon-stars-fill]="!isDarkMode" [class.bi-sun-fill]="isDarkMode"></i>
+              {{ isDarkMode ? 'Light' : 'Dark' }} Mode
+            </button>
             <a routerLink="/inventory/add" *ngIf="canManage" class="btn-primary-custom btn">
               <i class="bi bi-plus-lg"></i> Add Item
             </a>
@@ -214,6 +224,7 @@ export class InventoryComponent implements OnInit {
   statusFilter = '';
   canManage = false;
   isAdmin = false;
+  isDarkMode = false;
 
   // Modal state
   selectedItem: InventoryItem | null = null;
@@ -226,7 +237,11 @@ export class InventoryComponent implements OnInit {
 
   categories = ['Electronics', 'Office Supplies', 'Furniture', 'Raw Materials', 'Finished Goods', 'Consumables', 'Other'];
 
-  constructor(private inventory: InventoryService, private auth: AuthService) {}
+  constructor(
+    private inventory: InventoryService, 
+    private auth: AuthService,
+    private theme: ThemeService
+  ) {}
 
   ngOnInit(): void {
     this.auth.currentUser$.subscribe(u => {
@@ -237,6 +252,11 @@ export class InventoryComponent implements OnInit {
       this.items = items;
       this.applyFilters();
     });
+    this.theme.darkMode$.subscribe(isDark => this.isDarkMode = isDark);
+  }
+
+  toggleTheme(): void {
+    this.theme.toggleTheme();
   }
 
   applyFilters(): void {

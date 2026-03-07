@@ -37,9 +37,14 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngular", policy =>
     {
-        policy.AllowAnyOrigin()
+        policy.WithOrigins(
+                "http://localhost:4200",
+                "https://chipper-ganache-5b8b1a.netlify.app",
+                "https://69abafe36d8fb5324351af4--inventory-assetsmanagementsystem.netlify.app"
+              )
               .AllowAnyHeader()
-              .AllowAnyMethod();
+              .AllowAnyMethod()
+              .AllowCredentials();
     });
 });
 

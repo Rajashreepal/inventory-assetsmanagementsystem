@@ -5,6 +5,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { InventoryService } from '../../services/inventory.service';
 import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 import { InventoryItem, ItemCategory } from '../../models/inventory.model';
 
 @Component({
@@ -22,6 +23,15 @@ import { InventoryItem, ItemCategory } from '../../models/inventory.model';
             <div class="text-muted-sm">{{isEdit ? 'Update inventory item details' : 'Add a new item to inventory'}}</div>
           </div>
           <div class="topbar-actions">
+            <!-- Theme Toggle Button -->
+            <button 
+              class="btn btn-sm btn-outline-secondary me-2" 
+              (click)="toggleTheme()"
+              type="button"
+              style="padding: 0.4rem 0.75rem;">
+              <i class="bi" [class.bi-moon-stars-fill]="!isDarkMode" [class.bi-sun-fill]="isDarkMode"></i>
+              {{ isDarkMode ? 'Light' : 'Dark' }} Mode
+            </button>
             <a routerLink="/inventory" class="btn btn-outline-secondary btn-sm">
               <i class="bi bi-arrow-left me-1"></i> Back
             </a>
@@ -165,6 +175,7 @@ export class InventoryFormComponent implements OnInit {
   saving = false;
   error = '';
   success = '';
+  isDarkMode = false;
 
   form = {
     name: '', sku: '', category: '' as any,
@@ -178,7 +189,8 @@ export class InventoryFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private inventory: InventoryService,
-    private auth: AuthService
+    private auth: AuthService,
+    private theme: ThemeService
   ) {}
 
   ngOnInit(): void {
@@ -198,6 +210,11 @@ export class InventoryFormComponent implements OnInit {
         this.error = 'Item not found.';
       }
     }
+    this.theme.darkMode$.subscribe(isDark => this.isDarkMode = isDark);
+  }
+
+  toggleTheme(): void {
+    this.theme.toggleTheme();
   }
 
   onSubmit(): void {

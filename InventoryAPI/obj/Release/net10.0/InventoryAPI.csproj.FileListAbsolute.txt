@@ -188,3 +188,11 @@ D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish
 D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\InventoryAPI.deps.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\InventoryAPI.runtimeconfig.json
 D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\InventoryAPI.staticwebassets.endpoints.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\publish\web.config
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\appsettings.Production.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\publish\appsettings.Development.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\publish\appsettings.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\publish\InventoryAPI.deps.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\publish\InventoryAPI.runtimeconfig.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\bin\Release\net10.0\publish\publish\publish\publish\publish\InventoryAPI.staticwebassets.endpoints.json
+D:\ .NET\AssetsManagementSystem\InventoryAPI\obj\Release\net10.0\InventoryAPI.sourcelink.json

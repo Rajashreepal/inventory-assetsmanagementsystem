@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../navbar/navbar.component';
 import { InventoryService } from '../../services/inventory.service';
 import { AuthService } from '../../services/auth.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -21,6 +22,15 @@ import { AuthService } from '../../services/auth.service';
             <div class="text-muted-sm">Welcome back, {{user?.name}}!</div>
           </div>
           <div class="topbar-actions">
+            <!-- Theme Toggle Button -->
+            <button 
+              class="btn btn-sm btn-outline-secondary me-2" 
+              (click)="toggleTheme()"
+              type="button"
+              style="padding: 0.4rem 0.75rem;">
+              <i class="bi" [class.bi-moon-stars-fill]="!isDarkMode" [class.bi-sun-fill]="isDarkMode"></i>
+              {{ isDarkMode ? 'Light' : 'Dark' }} Mode
+            </button>
             <span class="badge" style="background:var(--body-bg); color:var(--text-muted); border:1px solid var(--border); font-weight:500; padding:0.4rem 0.75rem;">
               <i class="bi bi-calendar3 me-1"></i>{{today | date:'mediumDate'}}
             </span>
@@ -210,6 +220,7 @@ export class DashboardComponent implements OnInit {
   today = new Date();
   user: any = null;
   canManage = false;
+  isDarkMode = false;
 
   get categoryEntries(): { key: string; value: number }[] {
     return Object.entries(this.stats.categoryBreakdown).map(([key, value]) => ({ key, value: value as number }));
@@ -222,7 +233,11 @@ export class DashboardComponent implements OnInit {
       .slice(0, 5);
   }
 
-  constructor(private inventory: InventoryService, private auth: AuthService) {}
+  constructor(
+    private inventory: InventoryService, 
+    private auth: AuthService,
+    private theme: ThemeService
+  ) {}
 
   ngOnInit(): void {
     this.auth.currentUser$.subscribe(u => {
@@ -233,5 +248,10 @@ export class DashboardComponent implements OnInit {
       this.stats = this.inventory.getDashboardStats();
     });
     this.stats = this.inventory.getDashboardStats();
+    this.theme.darkMode$.subscribe(isDark => this.isDarkMode = isDark);
+  }
+
+  toggleTheme(): void {
+    this.theme.toggleTheme();
   }
 }
